@@ -289,7 +289,7 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
     <div class="ph empty"><span class="ico"><svg viewBox="0 0 48 48"><defs><linearGradient id="ic" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f3c35a"/><stop offset="1" stop-color="#d6304a"/></linearGradient></defs><g fill="none" stroke="url(#ic)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 43c6-5 12-9 18-15M13 36c-1-4 0-7 2-9M17 32c3 0 6 1 8 3"/><path d="M14.5 26.5c-1.8-1.2-2-3.6-.4-4.8 1.6 1.2 1.9 3.4.4 4.8zM26 36.5c.6-2 2.8-3 4.4-1.9-.6 2-2.7 3-4.4 1.9z"/><ellipse cx="27" cy="13.5" rx="4.2" ry="6" transform="rotate(0 27 20)"/><ellipse cx="27" cy="13.5" rx="4.2" ry="6" transform="rotate(72 27 20)"/><ellipse cx="27" cy="13.5" rx="4.2" ry="6" transform="rotate(144 27 20)"/><ellipse cx="27" cy="13.5" rx="4.2" ry="6" transform="rotate(216 27 20)"/><ellipse cx="27" cy="13.5" rx="4.2" ry="6" transform="rotate(288 27 20)"/><circle cx="27" cy="20" r="2.2"/><path d="M27 20l-2.5-3.2M27 20l3.2-2.2M27 20l.6 3.8M27 20l-3.6 1.6"/></g></svg></span>Du xuân</div>
     <div class="ph empty"><span class="ico"><svg viewBox="0 0 48 48"><g fill="none" stroke="url(#ic)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v4M12 17c4 0 8-3 12-8 4 5 8 8 12 8M14 17v6M34 17v6M8 28c6 0 11-3 16-6 5 3 10 6 16 6M11 28v12M37 28v12M6 40h36M20 40v-7h8v7"/></g></svg></span>Đi chùa</div>
     <div class="ph empty"><span class="ico"><svg viewBox="0 0 48 48"><g fill="none" stroke="url(#ic)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40c-8 0-14-5-16-12 6 0 12 3 16 8 4-5 10-8 16-8-2 7-8 12-16 12z"/><path d="M24 36c-5-4-7-10-5-17 3 2 5 4 5 4s2-2 5-4c2 7 0 13-5 17z"/><path d="M24 23V12M21 15c1-3 2-5 3-7 1 2 2 4 3 7"/></g></svg></span>Hiếu hỷ</div>
-    <div class="ph gal" data-gal="tn" role="button" tabindex="0"><img src="tn-1.jpg" alt="Tất niên 2025" loading="lazy" style="object-position:50% 30%"><span class="gcount">5 ảnh</span><div class="cap">Tất niên 2025</div></div>
+    <div class="ph gal" data-gal="tn" role="button" tabindex="0"><img src="tn-1.jpg" alt="Tất niên 2025" loading="lazy" style="object-position:50% 30%"><span class="gcount">8 ảnh</span><div class="cap">Tất niên 2024 · 2025</div></div>
   </div>
 </section>
 
@@ -497,9 +497,9 @@ tick();setInterval(tick,1000);
 </script>
 <div class="lb" id="lb"><button class="x" aria-label="Đóng">×</button><button class="pv" aria-label="Trước">‹</button><img id="lbImg" alt=""><div class="lb-cap" id="lbCap"></div><button class="nx" aria-label="Sau">›</button></div>
 <script>
-(function(){var G={tn:{t:"Tất niên 2025 · tối 04/01/2026",a:["tn-1.jpg","tn-2.jpg","tn-3.jpg","tn-4.jpg","tn-5.jpg"]}};
+(function(){var G={tn:{a:[["tn-1.jpg","Tất niên 2025 · tối 04/01/2026"],["tn-2.jpg","Tất niên 2025 · tối 04/01/2026"],["tn-3.jpg","Tất niên 2025 · tối 04/01/2026"],["tn-4.jpg","Tất niên 2025 · tối 04/01/2026"],["tn-5.jpg","Tất niên 2025 · tối 04/01/2026"],["tn-6.jpg","Tất niên 2024"],["tn-7.jpg","Tất niên 2024"],["tn-8.jpg","Tất niên 2024"]]}};
 var lb=document.getElementById('lb'),im=document.getElementById('lbImg'),cp=document.getElementById('lbCap'),g,i;
-function show(){im.src=g.a[i];cp.textContent=g.t+'  ·  '+(i+1)+'/'+g.a.length}
+function show(){im.src=g.a[i][0];cp.textContent=g.a[i][1]+'  ·  '+(i+1)+'/'+g.a.length}
 function open(k){g=G[k];i=0;show();lb.classList.add('on');document.body.style.overflow='hidden'}
 function close(){lb.classList.remove('on');document.body.style.overflow=''}
 function step(d){i=(i+d+g.a.length)%g.a.length;show()}
