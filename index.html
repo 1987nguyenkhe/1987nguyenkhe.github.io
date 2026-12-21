@@ -80,6 +80,27 @@ section{padding:84px 20px;max-width:1100px;margin:0 auto}
 .nx b{font-weight:900;font-size:26px;letter-spacing:-.03em;line-height:1}
 .nx small{display:block;font-size:12px;color:var(--mo)}
 .nx span{font-size:13.5px;font-weight:600}
+/* SINH NHẬT */
+.bd{max-width:1100px;margin:0 auto 14px;padding:0 20px}
+.bdc{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;background:radial-gradient(120% 90% at 100% 0%,rgba(243,195,90,.28),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(214,48,74,.35),transparent 60%),#1d1416;border:1px solid rgba(243,195,90,.35);box-shadow:0 18px 50px -18px rgba(214,48,74,.55)}
+.bdc:before{content:"";position:absolute;inset:-1px;border-radius:26px;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.bd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.bd-k{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--vang)}
+.bd-h{font-size:clamp(32px,9.5vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:6px}
+.bd-h em{font-style:normal;background:var(--grad);-webkit-background-clip:text;color:transparent}
+.bd-cake{font-size:46px;line-height:1;filter:drop-shadow(0 6px 14px rgba(243,195,90,.45));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.bd-ppl{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;position:relative;z-index:1}
+.bd-p{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;width:86px;text-align:center}
+.bd-av{position:relative;width:76px;height:76px;border-radius:50%;padding:3px;background:var(--grad);box-shadow:0 0 0 4px rgba(243,195,90,.12)}
+.bd-av img,.bd-av i{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#2a2022;font-style:normal;font-weight:800;border:2px solid #1d1416}
+.bd-av:after{content:"🎉";position:absolute;right:-4px;bottom:-2px;font-size:20px}
+.bd-p b{font-size:14px;font-weight:700;line-height:1.2}
+.bd-foot{margin-top:16px;font-size:13px;color:#d9cdc2;position:relative;z-index:1}
+.bdc .sp{position:absolute;width:6px;height:6px;border-radius:2px;opacity:.85;animation:fall linear infinite;top:-10px}
+@keyframes fall{to{transform:translateY(260px) rotate(540deg)}}
+.bdc.today{background:var(--grad);color:#2a0d10;border:0}.bdc.today .bd-k{color:#4a1c12}.bdc.today .bd-h em{background:none;color:#fff;-webkit-text-fill-color:#fff}.bdc.today .bd-foot{color:#3a1510}.bdc.today .bd-av{background:#fff}
+@media(prefers-reduced-motion:reduce){.bd-cake,.bdc .sp{animation:none}.bdc .sp{display:none}}
 /* GỌI BẠN VỀ */
 .invite{border-radius:30px;padding:clamp(28px,6vw,56px);background:var(--grad);color:#2a0d10}
 .invite .lbl{color:#5a1a14}.invite .h2{color:#2a0d10}.invite p{color:#4a1c12;max-width:560px}
@@ -272,6 +293,7 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
   </div>
 </header>
 
+<div class="bd" id="bd"></div>
 <div class="next" id="next"></div>
 <div class="ribbon" id="ribbon"></div>
 
@@ -484,11 +506,22 @@ function hpbd(){const n=new Date(),d=n.getDate(),mo=n.getMonth()+1,ds=HOI.filter
   function up(){const r=tl.getBoundingClientRect(),mid=innerHeight*.62,p=Math.max(0,Math.min(1,(mid-r.top)/r.height));fill.style.height=(p*100)+"%";
     ms.forEach(m=>{if(m.getBoundingClientRect().top<mid)m.classList.add("on")})}
   addEventListener("scroll",up,{passive:true});up()})();
-function bdayCard(){const now=new Date(),cm=now.getMonth()+1,has=HOI.filter(m=>m.ngaySinh&&!m.tuongNho);if(!has.length)return"";
-  for(let k=0;k<12;k++){const mo=(cm-1+k)%12+1,ds=has.filter(m=>+m.ngaySinh.split("/")[1]===mo);
-    if(ds.length)return `<div class="nx"><b class="gt">🎂</b><div><small>${k?"sinh nhật sắp tới":"sinh nhật tháng này"}</small><span>${ds.map(m=>m.ten.split(" ").slice(-2).join(" ")).join(", ")}</span><small>tháng ${mo}</small></div></div>`}return""}
+function bdayCard(){const now=new Date(),cm=now.getMonth()+1,dn=now.getDate(),has=HOI.filter(m=>m.ngaySinh&&!m.tuongNho);if(!has.length)return;
+  const nm=m=>m.ten.split(" ").slice(-2).join(" "),pd=m=>m.ngaySinh.split("/").map(Number);
+  const today=has.filter(m=>pd(m)[0]===dn&&pd(m)[1]===cm);let ds=today,mo=cm,k=0;
+  if(!ds.length){for(k=0;k<12;k++){mo=(cm-1+k)%12+1;ds=has.filter(m=>pd(m)[1]===mo);if(ds.length)break}}
+  if(!ds.length)return;
+  const T=today.length>0,kick=T?"Hôm nay":k===0?"Tháng này":"Sắp tới",
+    head=T?`Chúc mừng<br><em>sinh nhật!</em>`:`Sinh nhật<br><em style="white-space:nowrap">tháng ${mo}</em>`,
+    foot=T?"Cả hội đồng niên 87 chúc bạn tuổi mới thật vui, thật khỏe! 🥂":(k===0?`${ds.length} bạn thổi nến tháng này. Nhớ nhắn một lời chúc nhé!`:`Tháng ${mo} có ${ds.length} bạn thổi nến.`);
+  const C=["#f3c35a","#ef7d3c","#d6304a","#fff"],sp=Array.from({length:14},(_,i)=>`<i class="sp" style="left:${(i*7.3+3)%100}%;background:${C[i%4]};animation-duration:${4+(i%5)}s;animation-delay:-${i*.7}s"></i>`).join("");
+  $("bd").innerHTML=`<div class="bdc ${T?"today":""}">${sp}<div class="bd-top"><div><div class="bd-k">${kick}</div><div class="bd-h">${head}</div></div><div class="bd-cake">🎂</div></div>
+  <div class="bd-ppl">${ds.map(m=>`<div class="bd-p" data-bd="${m.so}"><div class="bd-av">${m.anh?`<img src="${m.anh}" alt="">`:`<i>${ini(m.ten)}</i>`}</div><b>${nm(m)}</b></div>`).join("")}</div>
+  <div class="bd-foot">${foot}</div></div>`;
+  document.querySelectorAll("[data-bd]").forEach(el=>el.onclick=()=>open(HOI.find(m=>m.so==el.dataset.bd)))}
+bdayCard();
 const EV=[["2027-02-06","Tết Đinh Mùi","năm Tứ Tuần"],["2027-03-09","Giỗ đầu bạn Giang","mùng 2 tháng 2 âm"]];
-$("next").innerHTML=hpbd()+EV.map(([d,t,n])=>{const dd=Math.ceil((new Date(d+"T00:00:00+07:00")-new Date())/864e5);return dd<0?"":`<div class="nx"><b class="gt">${dd}</b><div><small>ngày nữa</small><span>${t}</span><small>${n}</small></div></div>`}).join("")+bdayCard();
+hpbd();$("next").innerHTML=EV.map(([d,t,n])=>{const dd=Math.ceil((new Date(d+"T00:00:00+07:00")-new Date())/864e5);return dd<0?"":`<div class="nx"><b class="gt">${dd}</b><div><small>ngày nữa</small><span>${t}</span><small>${n}</small></div></div>`}).join("");
 // Lời mời
 const MOI="Bạn sinh năm 1987 ở Nguyên Khê? Hội đồng niên 87 vẫn chờ bạn về. Xem trang của hội và nhắn để vào nhóm nhé: "+location.href;
 $("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"Đồng niên 87 Nguyên Khê",text:MOI});else{await navigator.clipboard.writeText(MOI);$("share").textContent="Đã chép lời mời ✓"}}catch(e){}};
