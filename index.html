@@ -607,7 +607,7 @@ tick();setInterval(tick,1000);
 <div class="vw-tr" id="vwTr"></div>
 <div class="vw-top"><div class="vw-bars" id="vwBars"></div>
  <div class="vw-hd"><div class="av"><img id="vwAv" alt=""></div><div><b id="vwT"></b><small id="vwS"></small></div><div class="sp"></div>
- <button class="vw-btn" id="vwP" aria-label="Tạm dừng">❚❚</button><button class="vw-btn" id="vwX" aria-label="Đóng">✕</button></div></div>
+ <button class="vw-btn" id="vwM" aria-label="Tắt/bật nhạc" style="display:none">♪</button><button class="vw-btn" id="vwP" aria-label="Tạm dừng">❚❚</button><button class="vw-btn" id="vwX" aria-label="Đóng">✕</button></div></div>
 <button class="vw-nav p" id="vwPv" aria-label="Ảnh trước">‹</button><button class="vw-nav n" id="vwNx" aria-label="Ảnh sau">›</button>
 <div class="vw-bot"><p id="vwC"></p><small id="vwN"></small></div>
 </div>
@@ -637,7 +637,7 @@ function hnext(){if(hi>=0){kbs[hi].classList.remove("on");dts[hi].classList.remo
  hi=(hi+1)%kbs.length;[hi,(hi+1)%kbs.length].forEach(function(j){var k=kbs[j];if(k.dataset.bg){k.style.backgroundImage='url('+k.dataset.bg+')';k.removeAttribute('data-bg')}});if(hi===0)dts.forEach(function(d){d.classList.remove("done")});
  void kbs[hi].offsetWidth;kbs[hi].classList.add("on");dts[hi].classList.add("on");ht=setTimeout(hnext,7000)}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&hi<0)hnext()})},{threshold:.2}).observe(H);
-H.onclick=function(){openV(P.filter(function(p){return p.ai===0}),0,true)};
+H.onclick=function(){openV(P,0,true)};
 H.onkeydown=function(e){if(e.key==="Enter")H.onclick()};
 // stories
 $("knSt").innerHTML=A.map(function(al,i){return '<button class="kn-s" data-ai="'+i+'"><div class="r"><img src="s-'+al.a[0]+'.jpg" alt="" loading="lazy"></div><b>'+(al.y?al.t:al.t)+'</b><small>'+(al.y||al.a.length+" ảnh")+'</small></button>'}).join("")+'<div class="kn-s wait"><div class="r">＋</div><b>Hiếu hỷ</b><small>chờ ảnh</small></div>';
@@ -666,11 +666,21 @@ function go(i,smooth){if(i<0)i=0;if(i>=L.length){if(film){close();return}i=L.len
 var st;TR.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(TR.scrollLeft/TR.clientWidth);if(i!==idx){idx=i;ui()}},60)},{passive:true});
 function tick(now){if(!open)return;if(film&&!paused){var e=now-t0,b=$("vwBars").children[idx];if(b)b.firstChild.style.width=Math.min(100,e/DUR*100)+"%";if(e>=DUR)go(idx+1,true)}raf=requestAnimationFrame(tick)}
 function openV(list,i,f){L=list;film=f&&list.length>1;paused=false;V.classList.toggle("film",film);$("vwP").style.display=film?"":"none";$("vwP").textContent="❚❚";
- slides();V.classList.add("on");open=true;document.body.style.overflow="hidden";
+ slides();V.classList.add("on");open=true;$("vwM").style.display=film?"":"none";if(film)mStart();document.body.style.overflow="hidden";
  requestAnimationFrame(function(){go(i,false);t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
  try{history.pushState({vw:1},"")}catch(e){}}
+
+// NHẠC NỀN: chỉ phát khi xem phim
+var NH=[["nhac-1.mp3","Garden Of Memories – Light_Music"],["nhac-2.mp3","Träumerei – Schumann"],["nhac-3.mp3","Clair de lune – Debussy"]],ni=0,au=new Audio(),muted=false,fd;
+au.preload="none";
+function fade(to,ms,cb){clearInterval(fd);var st=au.volume,t=0,n=ms/50;fd=setInterval(function(){t++;au.volume=Math.max(0,Math.min(1,st+(to-st)*t/n));if(t>=n){clearInterval(fd);cb&&cb()}},50)}
+au.addEventListener("ended",function(){ni=(ni+1)%NH.length;au.src=NH[ni][0];au.play().catch(function(){})});
+au.addEventListener("error",function(){if(au.src&&ni<NH.length-1){ni++;au.src=NH[ni][0];au.play().catch(function(){})}});
+function mStart(){if(muted)return;if(!au.src)au.src=NH[ni][0];au.volume=0;au.play().then(function(){fade(.8,1500)}).catch(function(){})}
+function mStop(){fade(0,700,function(){au.pause()})}
+$("vwM").onclick=function(e){e.stopPropagation();muted=!muted;this.textContent=muted?"🔇":"♪";muted?mStop():mStart()};
 window.knOpen=openV;
-function close(fromPop){if(!open)return;open=false;V.classList.remove("on");document.body.style.overflow="";cancelAnimationFrame(raf);if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
+function close(fromPop){if(!open)return;open=false;mStop();V.classList.remove("on");document.body.style.overflow="";cancelAnimationFrame(raf);if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
 addEventListener("popstate",function(){close(true)});
 $("vwX").onclick=function(){close()};
 $("vwP").onclick=function(){paused=!paused;$("vwP").textContent=paused?"▶":"❚❚";if(!paused)t0=performance.now()-(parseFloat(($("vwBars").children[idx]||{firstChild:{style:{}}}).firstChild.style.width)||0)/100*DUR};
