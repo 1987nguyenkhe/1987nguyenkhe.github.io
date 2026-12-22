@@ -176,6 +176,24 @@ section{padding:84px 20px;max-width:1100px;margin:0 auto}
 .vw-tap.l{left:0}.vw-tap.r{right:0}
 .vw.pz .vw-top,.vw.pz .vw-bot{opacity:.15;transition:opacity .2s}
 @media(prefers-reduced-motion:reduce){.kn-hero .kb.on,.vw.film .vw-sl.cur img{animation:none}}
+
+/* NHẠC NỀN TRANG */
+.bgm{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:120;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:rgba(23,20,21,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--tx);border-radius:40px;padding:6px;box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 1px rgba(243,195,90,.35);font:inherit;transition:opacity .3s,transform .3s}
+.bgm .disc{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 0deg,#f3c35a,#ef7d3c,#d6304a,#f3c35a);display:grid;place-items:center;position:relative}
+.bgm .disc:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#171415;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.bgm.on .disc{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bgm .lb2{font-size:12.5px;font-weight:700;padding-right:10px;white-space:nowrap}
+.bgm.on .lb2{display:none}.bgm.on{padding:6px}
+.bgm .eq{display:none;gap:2px;align-items:flex-end;height:14px;padding:0 8px 0 2px}
+.bgm.on .eq{display:flex}
+.bgm .eq i{width:3px;background:var(--vang);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.bgm .eq i:nth-child(2){animation-delay:.2s}.bgm .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.bgm.ask{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 6px rgba(243,195,90,.25)}}
+.bgm.hide{opacity:0;pointer-events:none;transform:translateY(20px)}
+@media(prefers-reduced-motion:reduce){.bgm.on .disc,.bgm .eq i,.bgm.ask{animation:none}}
 /* GỌI BẠN VỀ */
 .invite{border-radius:30px;padding:clamp(28px,6vw,56px);background:var(--grad);color:#2a0d10}
 .invite .lbl{color:#5a1a14}.invite .h2{color:#2a0d10}.invite p{color:#4a1c12;max-width:560px}
@@ -666,7 +684,7 @@ function go(i,smooth){if(i<0)i=0;if(i>=L.length){if(film){close();return}i=L.len
 var st;TR.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(TR.scrollLeft/TR.clientWidth);if(i!==idx){idx=i;ui()}},60)},{passive:true});
 function tick(now){if(!open)return;if(film&&!paused){var e=now-t0,b=$("vwBars").children[idx];if(b)b.firstChild.style.width=Math.min(100,e/DUR*100)+"%";if(e>=DUR)go(idx+1,true)}raf=requestAnimationFrame(tick)}
 function openV(list,i,f){L=list;film=f&&list.length>1;paused=false;V.classList.toggle("film",film);$("vwP").style.display=film?"":"none";$("vwP").textContent="❚❚";
- slides();V.classList.add("on");open=true;$("vwM").style.display=film?"":"none";if(film)mStart();document.body.style.overflow="hidden";
+ slides();V.classList.add("on");open=true;window.__vwOpen=film;if(film&&window.bgmPause)bgmPause();$("vwM").style.display=film?"":"none";if(film)mStart();document.body.style.overflow="hidden";
  requestAnimationFrame(function(){go(i,false);t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
  try{history.pushState({vw:1},"")}catch(e){}}
 
@@ -680,7 +698,7 @@ function mStart(){if(muted)return;if(!au.src)au.src=NH[ni][0];au.volume=0;au.pla
 function mStop(){fade(0,700,function(){au.pause()})}
 $("vwM").onclick=function(e){e.stopPropagation();muted=!muted;this.textContent=muted?"🔇":"♪";muted?mStop():mStart()};
 window.knOpen=openV;
-function close(fromPop){if(!open)return;open=false;mStop();V.classList.remove("on");document.body.style.overflow="";cancelAnimationFrame(raf);if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
+function close(fromPop){if(!open)return;open=false;mStop();window.__vwOpen=false;if(window.bgmResume)setTimeout(bgmResume,700);V.classList.remove("on");document.body.style.overflow="";cancelAnimationFrame(raf);if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
 addEventListener("popstate",function(){close(true)});
 $("vwX").onclick=function(){close()};
 $("vwP").onclick=function(){paused=!paused;$("vwP").textContent=paused?"▶":"❚❚";if(!paused)t0=performance.now()-(parseFloat(($("vwBars").children[idx]||{firstChild:{style:{}}}).firstChild.style.width)||0)/100*DUR};
@@ -694,6 +712,23 @@ var sy,sx;V.addEventListener("touchstart",function(e){sy=e.touches[0].clientY;sx
 V.addEventListener("touchend",function(e){var dy=e.changedTouches[0].clientY-sy,dx=e.changedTouches[0].clientX-sx;if(dy>110&&Math.abs(dy)>Math.abs(dx)*1.5)close()});
 addEventListener("keydown",function(e){if(!open)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")go(idx+1,true);if(e.key==="ArrowLeft")go(idx-1,true);if(e.key===" "){e.preventDefault();$("vwP").click()}});
 addEventListener("resize",function(){if(open)TR.scrollLeft=idx*TR.clientWidth});
+})();
+</script>
+<button class="bgm hide" id="bgm" aria-label="Bật/tắt nhạc nền"><span class="disc"></span><span class="eq"><i></i><i></i><i></i></span><span class="lb2">Bật nhạc</span></button>
+<script>
+(function(){var b=document.getElementById("bgm"),a=new Audio("nhac-nen.mp3"),want=true,fd,started=false;a.loop=true;a.preload="auto";a.volume=0;
+ try{if(localStorage.getItem("nk87bgm")==="off")want=false}catch(e){}
+ function fade(to,ms,cb){clearInterval(fd);var st=a.volume,t=0,n=Math.max(1,ms/50);fd=setInterval(function(){t++;a.volume=Math.max(0,Math.min(1,st+(to-st)*t/n));if(t>=n){clearInterval(fd);cb&&cb()}},50)}
+ function ui(){var on=!a.paused;b.classList.toggle("on",on);b.classList.toggle("ask",!on&&want);b.querySelector(".lb2").textContent=want?"Chạm để nghe nhạc":"Bật nhạc"}
+ function play(){if(window.__vwOpen)return;a.play().then(function(){started=true;fade(.55,1800);ui()}).catch(ui)}
+ function stop(){fade(0,600,function(){a.pause();ui()})}
+ window.bgmPause=function(){if(!a.paused)fade(0,500,function(){a.pause()})};
+ window.bgmResume=function(){if(want&&started)play()};
+ function first(){b.classList.remove("hide");if(want&&a.paused)play()}
+ addEventListener("scroll",function(){if(scrollY>40)first()},{passive:true});
+ ["pointerup","touchend","keydown","click"].forEach(function(ev){addEventListener(ev,function(e){if(e.target.closest&&e.target.closest("#bgm"))return;if(scrollY>40||b.classList.contains("hide")===false)first()},{passive:true})});
+ b.onclick=function(){if(a.paused){want=true;play()}else{want=false;stop()}try{localStorage.setItem("nk87bgm",want?"on":"off")}catch(e){}};
+ a.addEventListener("pause",ui);a.addEventListener("play",ui);ui();
 })();
 </script>
 </body>
