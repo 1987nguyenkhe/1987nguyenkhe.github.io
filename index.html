@@ -7,10 +7,10 @@
 <meta name="description" content="Đồng niên 87 làng Nguyên Khê. Cùng tuổi, cùng làng.">
 <meta property="og:title" content="Đồng niên 87 · Nguyên Khê">
 <meta property="og:description" content="Cùng tuổi. Cùng làng. Chung một hội. Ảnh, kỷ niệm và danh bạ lứa Đinh Mão 1987 làng Nguyên Khê.">
-<meta property="og:site_name" content="Đồng niên 87"><meta property="og:locale" content="vi_VN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://1987nguyenkhe.github.io/og-2.jpg">
+<meta property="og:site_name" content="Đồng niên 87"><meta property="og:locale" content="vi_VN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://1987nguyenkhe.github.io/og-3.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1987nguyenkhe.github.io/">
-<meta property="og:image" content="https://1987nguyenkhe.github.io/og-2.jpg">
+<meta property="og:image" content="https://1987nguyenkhe.github.io/og-3.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0e0c0d">
@@ -144,6 +144,8 @@ section{padding:84px 20px;max-width:1100px;margin:0 auto}
 .kn-g .yr{position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:700;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:10px;backdrop-filter:blur(4px)}
 .kn-g.in{animation:gin .5s both}
 @keyframes gin{from{opacity:0;transform:scale(.94)}}
+.kn-g .pl{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);pointer-events:none}
+.vw-sl video{max-width:100%;max-height:82%;background:#000;border-radius:6px}
 /* VIEWER */
 .vw{position:fixed;inset:0;z-index:300;background:#000;display:none;touch-action:pan-x;overscroll-behavior:contain}
 .vw.on{display:block;animation:vwin .28s ease-out}
@@ -466,7 +468,7 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
 <script>
 const ANH_BIA="bia.jpg";
 document.querySelectorAll("[data-hero]").forEach(i=>i.src=ANH_BIA);
-const ANH={18:"tv-18.jpg",15:"tv-15.jpg",10:"tv-10.jpg",13:"tv-13.jpg",22:"tv-22.jpg",14:"tv-14.jpg",25:"tv-25.jpg",5:"tv-5.jpg",20:"tv-20.jpg",11:"tv-11.jpg",2:"tv-2.jpg",12:"tv-12.jpg",4:"tv-4.jpg",7:"tv-7.jpg",6:"tv-6.jpg",26:"tv-26.jpg",19:"tv-19.jpg",27:"tv-27.jpg",23:"tv-23.jpg",24:"tv-24.jpg",1:"tv-1.jpg",9:"tv-9.jpg",3:"tv-3.jpg",16:"tv-16.jpg",21:"tv-21.jpg"};
+const ANH={28:"tv-28.jpg",18:"tv-18.jpg",15:"tv-15.jpg",10:"tv-10.jpg",13:"tv-13.jpg",22:"tv-22.jpg",14:"tv-14.jpg",25:"tv-25.jpg",5:"tv-5.jpg",20:"tv-20.jpg",11:"tv-11.jpg",2:"tv-2.jpg",12:"tv-12.jpg",4:"tv-4.jpg",7:"tv-7.jpg",6:"tv-6.jpg",26:"tv-26.jpg",19:"tv-19.jpg",27:"tv-27.jpg",23:"tv-23.jpg",24:"tv-24.jpg",1:"tv-1.jpg",9:"tv-9.jpg",3:"tv-3.jpg",16:"tv-16.jpg",21:"tv-21.jpg"};
 /* ===== DỮ LIỆU HỘI — sửa/bổ sung ở đây =====
    ngaySinh: "dd/mm/yyyy" · bietDanh: biệt danh · nghe: "Sửa chữa", "Máy tính"... · anh: đường dẫn ảnh chân dung */
 const HOI=[
@@ -489,14 +491,15 @@ const HOI=[
  {so:17,ten:"Nguyễn Trọng Giang",tuongNho:true,gio:"mùng 2 tháng 2 âm lịch",ngaySinh:"15/04/1987"},
  {so:18,ten:"Nguyễn Trọng Hiệu",dt:"0904829387",zalo:"Nguyễn Trọng Hiệu",ngaySinh:"29/03/1987"},
  {so:19,ten:"Lê Hữu Mạnh",dt:"0395449909",zalo:"Manh Le",ngaySinh:"19/11"},
- {so:20,ten:"Nguyễn Văn Chung",dt:"0388136996",zalo:"Chun",ngaySinh:"01/03/1987"},
+ {so:20,ten:"Nguyễn Văn Chung",dt:"0388136996",zalo:"Chun",ngaySinh:"01/07/1987"},
  {so:21,ten:"Vũ Văn Quảng",dt:"0363041963",zalo:"Quảng Đại",ngaySinh:"30/09"},
  {so:22,ten:"Nguyễn Hải Hưng",dt:"0912564968",zalo:"Nguyen Hai Hung",ngaySinh:"23/04/1987"},
  {so:23,ten:"Nguyễn Quang Tân",dt:"0986565633",zalo:"Tannguyen"},
  {so:24,ten:"Vũ Văn Tuấn",zalo:"Tuanvu",ngaySinh:"20/12/1987"},
  {so:25,ten:"Vũ Văn Trúc",zalo:"Hoàng Vy"},
  {so:26,ten:"Lê Văn Hiền",zalo:"Hiềnlee",ngaySinh:"27/12"},
- {so:27,ten:"Nguyễn Quang Hiếu",zalo:"Nguyễn Quang Hiếu"}
+ {so:27,ten:"Nguyễn Quang Hiếu",zalo:"Nguyễn Quang Hiếu"},
+  {so:28,ten:"Quách Thị Vân",zalo:"Quách Thị Vân",ngaySinh:"24/07/1987"}
 ];
 /* Trang công khai: mặc định chỉ hiện THÁNG sinh (ngày sinh đầy đủ đang dùng làm mã vào web Lớp A).
    Muốn hiện cả ngày thì đổi thành true. */
@@ -633,12 +636,14 @@ tick();setInterval(tick,1000);
 (function(){
 var A=[
  {k:"dx",t:"Du xuân",y:"2025",pl:"Tràng An",d:"08/03/2025",a:["dx-2","dx-1","dx-3","dx-4","dx-5","dx-6","dx-7","dx-8"]},
- {k:"tn",t:"Tất niên",y:"2025",pl:"Nhà bạn Thuỳ Trang",d:"tối 04/01/2026",a:["tn-1","tn-2","tn-3","tn-4","tn-5"]},
+ {k:"tn",t:"Tất niên",y:"2025",pl:"Nhà bạn Thuỳ Trang",d:"tối 04/01/2026",a:["tn-1","tn-2","tn-3","tn-4","tn-5","tnv-2","tnv-4","tnv-3","tnv-1"]},
  {k:"tn",t:"Tất niên",y:"2024",pl:"Nhà hàng Đại Hoa",d:"",a:["tn-6","tn-7","tn-8"]},
+ {k:"dx",t:"Du xuân",y:"2024",pl:"Chùa Cái Bầu · Cửa Suốt · Cửa Ông",d:"17/03/2024",a:["dx-14","dx-13"]},
  {k:"dx",t:"Du xuân",y:"2023",pl:"Yên Tử · chùa Ba Vàng",d:"",a:["dx-9","dx-10","dx-11","dx-12"]},
  {k:"tn",t:"Tất niên",y:"2016",pl:"",d:"",a:["tn-9","tn-10"]},
  {k:"dc",t:"Chùa làng",y:"",pl:"Khánh thành chuông chùa Nguyên Khê",d:"",a:["dc-1"]}
 ];
+function isV(f){return f.indexOf("tnv-")===0}
 var P=[];A.forEach(function(al,ai){al.a.forEach(function(f){P.push({f:f,al:al,ai:ai})})});
 var $=function(i){return document.getElementById(i)};
 function ttl(al){return al.t+(al.y?" "+al.y:"")}
@@ -665,24 +670,30 @@ var F=[["all","Tất cả"],["dx","Du xuân"],["tn","Tất niên"],["dc","Chùa 
 function chips(){$("knChips").innerHTML=F.map(function(c){var n=c[0]==="all"?P.length:P.filter(function(p){return p.al.k===c[0]}).length;return '<button data-k="'+c[0]+'" class="'+(cur===c[0]?"on":"")+'">'+c[1]+'<em>'+n+'</em></button>'}).join("");
  $("knChips").querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=b.dataset.k;chips();grid()}})}
 function list(){return cur==="all"?P:P.filter(function(p){return p.al.k===cur})}
-function grid(){var L=list();$("knGrid").innerHTML=L.map(function(p,i){return '<button class="kn-g in'+(i===0?" big":"")+'" data-i="'+i+'" style="animation-delay:'+Math.min(i*25,400)+'ms" aria-label="'+ttl(p.al)+'"><img src="s-'+p.f+'.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')">'+(i===0||p.al.a[0]===p.f?'<span class="yr">'+ttl(p.al)+'</span>':'')+'</button>'}).join("");
+function grid(){var L=list();$("knGrid").innerHTML=L.map(function(p,i){return '<button class="kn-g in'+(i===0?" big":"")+'" data-i="'+i+'" style="animation-delay:'+Math.min(i*25,400)+'ms" aria-label="'+ttl(p.al)+'"><img src="s-'+p.f+'.jpg" alt="" loading="lazy" decoding="async" onload="this.classList.add(\'ld\')">'+(isV(p.f)?'<span class="pl">▶</span>':'')+(i===0||p.al.a[0]===p.f?'<span class="yr">'+ttl(p.al)+'</span>':'')+'</button>'}).join("");
  $("knGrid").querySelectorAll(".kn-g").forEach(function(b){b.onclick=function(){openV(L,+b.dataset.i,false)}})}
 chips();grid();
 // VIEWER
 var V=$("vw"),TR=$("vwTr"),L=[],idx=0,film=false,paused=false,raf,t0,DUR=5000,open=false;
-function slides(){TR.innerHTML=L.map(function(p){return '<div class="vw-sl"><img alt="" decoding="async" onload="this.classList.add(\'ld\')"></div>'}).join("");
+function slides(){TR.innerHTML=L.map(function(p){return isV(p.f)?'<div class="vw-sl vd"><video playsinline controls preload="none" poster="'+p.f+'.jpg"></video></div>':'<div class="vw-sl"><img alt="" decoding="async" onload="this.classList.add(\'ld\')"></div>'}).join("");
  $("vwBars").innerHTML=film?L.map(function(){return '<span><i></i></span>'}).join(""):""}
-function load(i){var s=TR.children[i];if(!s)return;var im=s.firstChild;if(!im.getAttribute("src"))im.src=L[i].f+".jpg"}
+function load(i){var s=TR.children[i];if(!s)return;var im=s.firstChild;if(!im.getAttribute("src"))im.src=L[i].f+(isV(L[i].f)?".mp4":".jpg")}
+var vidOn=false;
+function vids(){var cv=null;[].forEach.call(TR.querySelectorAll("video"),function(v){var sl=v.parentNode;if(sl.classList.contains("cur"))cv=v;else if(!v.paused)v.pause()});
+ if(cv){if(!vidOn){vidOn=true;if(!au.paused)fade(.06,500);if(window.bgmPause)bgmPause()}cv.muted=false;cv.currentTime=0;cv.play().catch(function(){cv.muted=true;cv.play().catch(function(){})});cv.onended=function(){if(film&&!paused)go(idx+1,true)}}
+ else if(vidOn){vidOn=false;if(film&&!muted&&!au.paused)fade(.8,800);if(!film&&window.bgmResume)bgmResume()}}
 function ui(){var p=L[idx];load(idx);load(idx+1);load(idx-1);
  [].forEach.call(TR.children,function(s,i){s.classList.toggle("cur",i===idx)});
  $("vwBg").style.backgroundImage="url(s-"+p.f+".jpg)";$("vwAv").src="s-"+p.al.a[0]+".jpg";
  $("vwT").textContent=ttl(p.al);$("vwS").textContent=sub(p.al);
- $("vwC").textContent="";$("vwN").textContent=(idx+1)+" / "+L.length;
+ $("vwC").textContent="";$("vwN").textContent=(idx+1)+" / "+L.length;vids();
  if(film){var bs=$("vwBars").children;[].forEach.call(bs,function(b,i){b.classList.toggle("done",i<idx);b.firstChild.style.width=i<idx?"100%":"0"});t0=performance.now();}}
 function go(i,smooth){if(i<0)i=0;if(i>=L.length){if(film){close();return}i=L.length-1}
  idx=i;TR.scrollTo({left:i*TR.clientWidth,behavior:smooth?"smooth":"instant"});ui()}
 var st;TR.addEventListener("scroll",function(){clearTimeout(st);st=setTimeout(function(){var i=Math.round(TR.scrollLeft/TR.clientWidth);if(i!==idx){idx=i;ui()}},60)},{passive:true});
-function tick(now){if(!open)return;if(film&&!paused){var e=now-t0,b=$("vwBars").children[idx];if(b)b.firstChild.style.width=Math.min(100,e/DUR*100)+"%";if(e>=DUR)go(idx+1,true)}raf=requestAnimationFrame(tick)}
+function tick(now){if(!open)return;if(film&&!paused){var b=$("vwBars").children[idx],cv=isV(L[idx].f)?TR.children[idx].firstChild:null;
+ if(cv){if(b&&cv.duration)b.firstChild.style.width=Math.min(100,cv.currentTime/cv.duration*100)+"%"}
+ else{var e=now-t0;if(b)b.firstChild.style.width=Math.min(100,e/DUR*100)+"%";if(e>=DUR)go(idx+1,true)}}raf=requestAnimationFrame(tick)}
 function openV(list,i,f){L=list;film=f&&list.length>1;paused=false;V.classList.toggle("film",film);$("vwP").style.display=film?"":"none";$("vwP").textContent="❚❚";
  slides();V.classList.add("on");open=true;window.__vwOpen=film;if(film&&window.bgmPause)bgmPause();$("vwM").style.display=film?"":"none";if(film)mStart();document.body.style.overflow="hidden";
  requestAnimationFrame(function(){go(i,false);t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)});
@@ -698,14 +709,14 @@ function mStart(){if(muted)return;if(!au.src)au.src=NH[ni][0];au.volume=0;au.pla
 function mStop(){fade(0,700,function(){au.pause()})}
 $("vwM").onclick=function(e){e.stopPropagation();muted=!muted;this.textContent=muted?"🔇":"♪";muted?mStop():mStart()};
 window.knOpen=openV;
-function close(fromPop){if(!open)return;open=false;mStop();window.__vwOpen=false;if(window.bgmResume)setTimeout(bgmResume,700);V.classList.remove("on");document.body.style.overflow="";cancelAnimationFrame(raf);if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
+function close(fromPop){if(!open)return;open=false;mStop();[].forEach.call(TR.querySelectorAll("video"),function(v){v.pause()});vidOn=false;window.__vwOpen=false;if(window.bgmResume)setTimeout(bgmResume,700);V.classList.remove("on");document.body.style.overflow="";cancelAnimationFrame(raf);if(!fromPop){try{if(history.state&&history.state.vw)history.back()}catch(e){}}}
 addEventListener("popstate",function(){close(true)});
 $("vwX").onclick=function(){close()};
 $("vwP").onclick=function(){paused=!paused;$("vwP").textContent=paused?"▶":"❚❚";if(!paused)t0=performance.now()-(parseFloat(($("vwBars").children[idx]||{firstChild:{style:{}}}).firstChild.style.width)||0)/100*DUR};
 $("vwPv").onclick=function(){go(idx-1,true)};$("vwNx").onclick=function(){go(idx+1,true)};
-TR.addEventListener("click",function(e){if(V.classList.contains("pz"))return;var x=e.clientX/innerWidth;if(x<.3)go(idx-1,true);else if(x>.7)go(idx+1,true);else if(film)$("vwP").click()});
+TR.addEventListener("click",function(e){if(V.classList.contains("pz")||e.target.tagName==="VIDEO")return;var x=e.clientX/innerWidth;if(x<.3)go(idx-1,true);else if(x>.7)go(idx+1,true);else if(film)$("vwP").click()});
 // hold to pause (film)
-var hold;V.addEventListener("pointerdown",function(e){if(!film||e.target.closest("button"))return;hold=setTimeout(function(){paused=true;V.classList.add("pz")},220)});
+var hold;V.addEventListener("pointerdown",function(e){if(!film||e.target.closest("button")||e.target.tagName==="VIDEO")return;hold=setTimeout(function(){paused=true;V.classList.add("pz")},220)});
 V.addEventListener("pointerup",function(){clearTimeout(hold);if(V.classList.contains("pz")){V.classList.remove("pz");paused=false;t0=performance.now()-(parseFloat($("vwBars").children[idx].firstChild.style.width)||0)/100*DUR}});
 // swipe down to close
 var sy,sx;V.addEventListener("touchstart",function(e){sy=e.touches[0].clientY;sx=e.touches[0].clientX},{passive:true});
