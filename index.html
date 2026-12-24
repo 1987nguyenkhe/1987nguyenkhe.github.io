@@ -526,7 +526,7 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
 <script>
 const ANH_BIA="bia.jpg";
 document.querySelectorAll("[data-hero]").forEach(i=>i.src=ANH_BIA);
-const ANH={28:"tv-28.jpg",18:"tv-18.jpg",15:"tv-15.jpg",10:"tv-10.jpg",13:"tv-13.jpg",22:"tv-22.jpg",14:"tv-14.jpg",25:"tv-25.jpg",5:"tv-5.jpg",20:"tv-20.jpg",11:"tv-11.jpg",2:"tv-2.jpg",12:"tv-12.jpg",4:"tv-4.jpg",7:"tv-7.jpg",6:"tv-6.jpg",26:"tv-26.jpg",19:"tv-19.jpg",27:"tv-27.jpg",23:"tv-23.jpg",24:"tv-24.jpg",1:"tv-1.jpg",9:"tv-9.jpg",3:"tv-3.jpg",16:"tv-16.jpg",21:"tv-21.jpg"};
+const ANH={17:"tv-17.jpg",28:"tv-28.jpg",18:"tv-18.jpg",15:"tv-15.jpg",10:"tv-10.jpg",13:"tv-13.jpg",22:"tv-22.jpg",14:"tv-14.jpg",25:"tv-25.jpg",5:"tv-5.jpg",20:"tv-20.jpg",11:"tv-11.jpg",2:"tv-2.jpg",12:"tv-12.jpg",4:"tv-4.jpg",7:"tv-7.jpg",6:"tv-6.jpg",26:"tv-26.jpg",19:"tv-19.jpg",27:"tv-27.jpg",23:"tv-23.jpg",24:"tv-24.jpg",1:"tv-1.jpg",9:"tv-9.jpg",3:"tv-3.jpg",16:"tv-16.jpg",21:"tv-21.jpg"};
 /* ===== DỮ LIỆU HỘI — sửa/bổ sung ở đây =====
    ngaySinh: "dd/mm/yyyy" · bietDanh: biệt danh · nghe: "Sửa chữa", "Máy tính"... · anh: đường dẫn ảnh chân dung */
 const HOI=[
@@ -649,7 +649,7 @@ function hpbd(){const n=new Date(),d=n.getDate(),mo=n.getMonth()+1,ds=HOI.filter
   return `<div class="nx today"><b>🎉</b><div><small>hôm nay sinh nhật</small><span>${ds.map(m=>m.ten.split(" ").slice(-2).join(" ")).join(", ")}</span><small>cả hội chúc mừng!</small></div></div>`}
 
 // Góc tưởng nhớ
-(function(){const G=HOI.find(m=>m.tuongNho);if(G&&G.anh)$("porImg").innerHTML=`<img src="${G.anh}" alt="">`;
+(function(){const G=HOI.find(m=>m.tuongNho);if(G)$("porImg").innerHTML=`<img src="giang-chan-dung.jpg" alt="Nguyễn Trọng Giang">`;
   const dd=Math.ceil((new Date("2027-03-09T00:00:00+07:00")-new Date())/864e5);$("gioDays").textContent=dd>0?`còn ${dd} ngày`:"";
   if(dd===0){$("gioDays").textContent="hôm nay";$("thanks").textContent="Hôm nay là ngày giỗ đầu bạn Giang.";$("thanks").classList.add("on")}})();
 
@@ -665,7 +665,10 @@ function hpbd(){const n=new Date(),d=n.getDate(),mo=n.getMonth()+1,ds=HOI.filter
   ["","star","1987","Lứa Đinh Mão ra đời","Năm 1987, làng Nguyên Khê có cả một lứa tuổi Mão. Biểu đồ dưới là tháng sinh của các thành viên trong hội.","0 tuổi",mo12],
   ["","book","1993","Vào lớp 1","","6 tuổi"],
   ["","fork","2002","Học xong lớp 9","Ra trường THCS Nguyên Khê.","15 tuổi"],
-  ["","ppl","2016","Tất niên 2016","Ảnh cũ nhất hội còn giữ.","29 tuổi",ph(5,["tn-9","tn-10"])],
+  ["","lan","2014","Khánh thành chuông chùa","Chùa Nguyên Khê khánh thành chuông ngày 03/08/2014.","27 tuổi",ph(8,["dc-1"])],
+  ["","ppl","2015","Tất niên 2015","Ảnh cũ nhất hội còn giữ.","28 tuổi",ph(7,["tn-11"])],
+  ["","cup","2016","Tất niên 2016","","29 tuổi",ph(6,["tn-9","tn-10"])],
+  ["","cup","2019","Tất niên 2019","Nhà hàng Tùng Dê 18.","32 tuổi",ph(5,["tn-13","tn-12"])],
   ["","mtn","2023","Du xuân Yên Tử","Đỉnh Yên Tử, Hội xuân Yên Tử, chùa Ba Vàng.","36 tuổi",ph(4,["dx-9","dx-10","dx-11","dx-12"])],
   ["","mtn","2024","Cái Bầu · Cửa Ông",ev(["<b>17/03</b>Du xuân Quảng Ninh","<b>Cuối năm</b>Tất niên ở Nhà hàng Đại Hoa"]),"37 tuổi",ph(3,["dx-14","dx-13"],2)+ph(2,["tn-6","tn-7","tn-8"],3)],
   ["","mtn","2025","Tràng An · nhà Thuỳ Trang",ev(["<b>08/03</b>Du xuân Tràng An","<b>04/01/2026</b>Tất niên nhà bạn Thuỳ Trang"]),"38 tuổi",ph(0,["dx-2","dx-1","dx-3","dx-4","dx-5","dx-6","dx-7","dx-8"])+ph(1,["tnv-2","tn-1","tnv-4","tn-2","tn-3","tn-4","tn-5","tnv-3","tnv-1"])],
@@ -737,10 +740,13 @@ var A=[
  {k:"dx",t:"Du xuân",y:"2025",pl:"Tràng An",d:"08/03/2025",a:["dx-2","dx-1","dx-3","dx-4","dx-5","dx-6","dx-7","dx-8"]},
  {k:"tn",t:"Tất niên",y:"2025",pl:"Nhà bạn Thuỳ Trang",d:"tối 04/01/2026",a:["tn-1","tn-2","tn-3","tn-4","tn-5","tnv-2","tnv-4","tnv-3","tnv-1"]},
  {k:"tn",t:"Tất niên",y:"2024",pl:"Nhà hàng Đại Hoa",d:"",a:["tn-6","tn-7","tn-8"]},
- {k:"dx",t:"Du xuân",y:"2024",pl:"Chùa Cái Bầu · Cửa Suốt · Cửa Ông",d:"17/03/2024",a:["dx-14","dx-13"]},
+ {k:"dx",t:"Du xuân",y:"2024",pl:"Chùa Cái Bầu · Đền Cửa Suốt · Đền Cửa Ông",d:"17/03/2024",a:["dx-14","dx-13"]},
  {k:"dx",t:"Du xuân",y:"2023",pl:"Yên Tử · chùa Ba Vàng",d:"",a:["dx-9","dx-10","dx-11","dx-12"]},
+ {k:"tn",t:"Tất niên",y:"2019",pl:"Nhà hàng Tùng Dê 18",d:"",a:["tn-13","tn-12"]},
  {k:"tn",t:"Tất niên",y:"2016",pl:"",d:"",a:["tn-9","tn-10"]},
- {k:"dc",t:"Chùa làng",y:"",pl:"Khánh thành chuông chùa Nguyên Khê",d:"",a:["dc-1"]}
+ {k:"tn",t:"Tất niên",y:"2015",pl:"",d:"",a:["tn-11"]},
+ {k:"dc",t:"Chuông chùa",y:"2014",pl:"Khánh thành chuông chùa Nguyên Khê",d:"03/08/2014",a:["dc-1"]},
+ {k:"dc",t:"Lễ Thành hoàng",y:"",pl:"Lễ Thành hoàng làng Nguyên Khê",d:"",a:["lang-1"]}
 ];
 function isV(f){return f.indexOf("tnv-")===0}
 var P=[];A.forEach(function(al,ai){al.a.forEach(function(f){P.push({f:f,al:al,ai:ai})})});
@@ -765,7 +771,7 @@ H.onkeydown=function(e){if(e.key==="Enter")H.onclick()};
 $("knSt").innerHTML=A.map(function(al,i){return '<button class="kn-s" data-ai="'+i+'"><div class="r"><img src="s-'+al.a[0]+'.jpg" alt="" loading="lazy"></div><b>'+(al.y?al.t:al.t)+'</b><small>'+(al.y||al.a.length+" ảnh")+'</small></button>'}).join("")+'<div class="kn-s wait"><div class="r">＋</div><b>Hiếu hỷ</b><small>chờ ảnh</small></div>';
 document.querySelectorAll(".kn-s[data-ai]").forEach(function(b){b.onclick=function(){var ai=+b.dataset.ai;openV(P.filter(function(p){return p.ai===ai}),0,true)}});
 // chips + grid
-var F=[["all","Tất cả"],["dx","Du xuân"],["tn","Tất niên"],["dc","Chùa làng"]],cur="all";
+var F=[["all","Tất cả"],["dx","Du xuân"],["tn","Tất niên"],["dc","Làng"]],cur="all";
 function chips(){$("knChips").innerHTML=F.map(function(c){var n=c[0]==="all"?P.length:P.filter(function(p){return p.al.k===c[0]}).length;return '<button data-k="'+c[0]+'" class="'+(cur===c[0]?"on":"")+'">'+c[1]+'<em>'+n+'</em></button>'}).join("");
  $("knChips").querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=b.dataset.k;chips();grid()}})}
 function list(){return cur==="all"?P:P.filter(function(p){return p.al.k===cur})}
