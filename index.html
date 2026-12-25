@@ -504,8 +504,7 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
       <g transform="rotate(7 150 80)"><rect x="96" y="24" width="110" height="96" rx="6" fill="url(#eg)"/><rect x="105" y="33" width="92" height="66" rx="3" fill="#2a1d20"/><text x="151" y="76" text-anchor="middle" font-size="26" font-weight="900" fill="#f3c35a" font-family="Be Vietnam Pro">87</text></g>
     </svg>
     <div class="lbl">Góp ảnh</div><div class="h2">Nhà bạn còn <span class="gt">ảnh cũ?</span></div>
-    <p class="gop-p">Web mới có ảnh từ năm 2014. Ảnh thời đi học, các năm 2017–2021, các đám hiếu hỷ… ai còn giữ thì gửi vào nhóm Zalo NK_87 để đưa lên web.</p>
-    <div class="gop-miss" id="gopMiss"></div></div>
+    <p class="gop-p">Web mới có ảnh từ năm 2014. Ảnh thời đi học, các năm 2017–2021, các đám hiếu hỷ… ai còn giữ thì gửi vào nhóm Zalo NK_87 để đưa lên web.</p></div>
 </section>
 
 <section class="mem" id="nho">
@@ -726,8 +725,7 @@ hpbd();$("next").innerHTML=EV.map(([d,t,n])=>{const dd=Math.ceil((new Date(d+"T0
 // Lời mời
 const MOI="Bạn sinh năm 1987 ở Nguyên Khê? Hội đồng niên 87 vẫn chờ bạn về. Xem trang của hội và nhắn để vào nhóm nhé: "+location.href;
 $("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"Đồng niên 87 Nguyên Khê",text:MOI});else{await navigator.clipboard.writeText(MOI);$("share").textContent="Đã chép lời mời ✓"}}catch(e){}};
-(function(){const ms=HOI.filter(m=>!m.tuongNho&&!m.ngaySinh).map(m=>m.ten);
- $("gopMiss").innerHTML=ms.length?`<small>Còn thiếu ngày sinh</small><div>${ms.map(n=>`<span>${n}</span>`).join("")}</div>`:""})();
+
 </script>
 <div class="vw" id="vw" aria-modal="true" role="dialog">
 <div class="vw-bg" id="vwBg"></div>
