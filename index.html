@@ -7,10 +7,10 @@
 <meta name="description" content="Đồng niên 87 làng Nguyên Khê. Cùng tuổi, cùng làng.">
 <meta property="og:title" content="Đồng niên 87 · Nguyên Khê">
 <meta property="og:description" content="Cùng tuổi. Cùng làng. Chung một hội. Ảnh, kỷ niệm và danh bạ lứa Đinh Mão 1987 làng Nguyên Khê.">
-<meta property="og:site_name" content="Đồng niên 87"><meta property="og:locale" content="vi_VN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://1987nguyenkhe.github.io/og-4.jpg">
+<meta property="og:site_name" content="Đồng niên 87"><meta property="og:locale" content="vi_VN"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://1987nguyenkhe.github.io/og-5.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1987nguyenkhe.github.io/">
-<meta property="og:image" content="https://1987nguyenkhe.github.io/og-4.jpg">
+<meta property="og:image" content="https://1987nguyenkhe.github.io/og-5.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0e0c0d">
@@ -491,11 +491,6 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
     <div class="f2-tx"><div class="h2">Con mình rồi cũng<br><span class="gt">có đồng niên.</span></div></div></div>
 </section>
 
-<section id="goi-ban">
-  <div class="invite rv"><div class="h2">Còn bạn nào<br>chưa về?</div>
-    <div class="btns"><button class="b1" id="share">Gửi lời mời</button><a class="b2" href="tel:0987880877">Gọi trưởng nhóm</a></div></div>
-</section>
-
 <section id="gop">
   <div class="letter rv">
     <svg class="env" viewBox="0 0 220 150" aria-hidden="true">
@@ -560,7 +555,8 @@ const HOI=[
  {so:25,ten:"Vũ Văn Trúc",zalo:"Hoàng Vy"},
  {so:26,ten:"Lê Văn Hiền",zalo:"Hiềnlee",ngaySinh:"27/12"},
  {so:27,ten:"Nguyễn Quang Hiếu",zalo:"Nguyễn Quang Hiếu"},
-  {so:28,ten:"Quách Thị Vân",zalo:"Quách Thị Vân",ngaySinh:"24/07/1987"}
+  {so:28,ten:"Quách Thị Vân",zalo:"Quách Thị Vân",ngaySinh:"24/07/1987"},
+  {so:29,ten:"Thăng",zalo:"Đình Phong"}
 ];
 /* Trang công khai: mặc định chỉ hiện THÁNG sinh (ngày sinh đầy đủ đang dùng làm mã vào web Lớp A).
    Muốn hiện cả ngày thì đổi thành true. */
@@ -677,7 +673,7 @@ function hpbd(){const n=new Date(),d=n.getDate(),mo=n.getMonth()+1,ds=HOI.filter
   ["","mtn","2024","Cái Bầu · Cửa Ông",ev(["<b>17/03</b>Du xuân Quảng Ninh","<b>Cuối năm</b>Tất niên ở Nhà hàng Đại Hoa"]),"37 tuổi",ph(3,["dx-14","dx-13"],2)+ph(2,["tn-6","tn-7","tn-8"],3)],
   ["","mtn","2025","Tràng An · nhà Thuỳ Trang",ev(["<b>08/03</b>Du xuân Tràng An","<b>04/01/2026</b>Tất niên nhà bạn Thuỳ Trang"]),"38 tuổi",ph(0,["dx-2","dx-1","dx-3","dx-4","dx-5","dx-6","dx-7","dx-8"])+ph(1,["tnv-2","tn-1","tnv-4","tn-2","tn-3","tn-4","tn-5","tn-11","tnv-3","tnv-1"])],
   ["dark","flw","2026","Bạn Giang mất","Bạn Nguyễn Trọng Giang mất ngày 20/03/2026.","39 tuổi"],
-  ["","plus","2026","Hội có thêm bạn Vân",`Tháng 12/2026, bạn Quách Thị Vân vào hội. Hội có ${HOI.length} thành viên.`,""],
+  ["","plus","2026","Hội có thêm bạn Vân, bạn Thăng",`Cuối tháng 12/2026, bạn Quách Thị Vân và bạn Thăng vào hội. Hội có ${HOI.length} thành viên.`,""],
  ];
  let h='<div class="tl-line"><i id="tlFill"></i></div>'+T.map(([c,i,y,t,p,age,extra])=>`<div class="ms ${c}"><div class="ms-dot">${IC[i]}</div><div class="ms-body"><div class="ms-y">${y}</div><h4>${t}</h4>${p.startsWith("<div")?p:`<p>${p}</p>`}${extra||""}${age?`<span class=ms-age>${age}</span>`:""}</div></div>`).join("");
  if(dn>=0)h+=`<div class="ms soon"><div class="ms-dot">${IC.cal}</div><div class="ms-body"><div class="ms-y">03.01</div><h4>Ăn đồng niên</h4>
@@ -724,7 +720,6 @@ const EV=[["2027-01-03","Ăn đồng niên","18h CN · NH Đức Thuận"],["202
 hpbd();$("next").innerHTML=EV.map(([d,t,n])=>{const dd=Math.ceil((new Date(d+"T00:00:00+07:00")-new Date())/864e5);return dd<0?"":`<div class="nx"><b class="gt">${dd}</b><div><small>ngày nữa</small><span>${t}</span><small>${n}</small></div></div>`}).join("");
 // Lời mời
 const MOI="Bạn sinh năm 1987 ở Nguyên Khê? Hội đồng niên 87 vẫn chờ bạn về. Xem trang của hội và nhắn để vào nhóm nhé: "+location.href;
-$("share").onclick=async()=>{try{if(navigator.share)await navigator.share({title:"Đồng niên 87 Nguyên Khê",text:MOI});else{await navigator.clipboard.writeText(MOI);$("share").textContent="Đã chép lời mời ✓"}}catch(e){}};
 
 </script>
 <div class="vw" id="vw" aria-modal="true" role="dialog">
