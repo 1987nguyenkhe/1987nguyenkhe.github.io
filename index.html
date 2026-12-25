@@ -441,7 +441,7 @@ footer b{display:block;font-weight:900;font-size:22px;color:var(--tx);margin-bot
 <div id="intro" onclick="this.classList.add('out')"><svg viewBox="0 0 300 200"><defs><linearGradient id="ig" x1="0" x2="1"><stop offset="0" stop-color="#f3c35a"/><stop offset=".5" stop-color="#ef7d3c"/><stop offset="1" stop-color="#d6304a"/></linearGradient></defs><text x="150" y="168" text-anchor="middle">87</text></svg><p>Đồng niên · Nguyên Khê</p></div>
 
 <nav id="nav"><div class="lg">NK<span>·</span>87</div>
-  <div class="mn"><a href="#hoi-vien">Thành viên</a><a href="#ky-niem">Kỷ niệm</a><a href="#hanh-trinh">Hành trình</a><a href="#can-gi">Cần gì hỏi hội</a><a href="#thu">Thư 2037</a><a href="#nho">Tưởng nhớ</a></div></nav>
+  <div class="mn"><a href="#hoi-vien">Thành viên</a><a href="#ky-niem">Kỷ niệm</a><a href="#hanh-trinh">Hành trình</a><a href="#can-gi">Cần gì hỏi hội</a><a href="#thu">Thư tuổi 50</a><a href="#nho">Tưởng nhớ</a></div></nav>
 
 <header class="hero">
   <div class="pic"><img data-hero alt="Đồng niên 87 Nguyên Khê"><div class="big87">87</div></div>
@@ -623,13 +623,14 @@ function open(m){
   $("sN").textContent=m.ten+(m.xacNhan?" (?)":"");
   if(m.tuongNho){$("sM").textContent="1987 — 2026"+(m.gio?" · Giỗ: "+m.gio:"");$("sR").innerHTML="";$("sC").innerHTML=`<a class="call" href="#nho" onclick="closeS()">Vào góc tưởng nhớ</a>`}
   else{$("sM").innerHTML=(m.zalo?"Zalo: "+m.zalo+" · ":"")+"Số "+String(m.so).padStart(2,"0");
-   $("sR").innerHTML=`<span>🎂 ${sn(m)||"chờ ngày sinh"}</span>${m.bietDanh?`<span>“${m.bietDanh}”</span>`:""}<span>🛠 ${m.nghe||"chờ nghề"}</span>`;
+   $("sR").innerHTML=`<span>🎂 ${sn(m)||"chờ ngày sinh"}</span>${m.bietDanh?`<span>“${m.bietDanh}”</span>`:""}${m.nghe?`<span>🛠 ${m.nghe}</span>`:""}`;
    $("sC").innerHTML=m.dt?`<a class="call" href="tel:${m.dt}">📞 Gọi ${fmt(m.dt)}</a>`:`<span class="call off">Chưa có số</span>`}
   $("sheet").classList.add("open");$("mask").classList.add("open")}
 function closeS(){$("sheet").classList.remove("open");$("mask").classList.remove("open")}
 $("mask").onclick=closeS;
 
-const IC={"Sửa chữa":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M20 5a5 5 0 0 0-6 6L5 20a2 2 0 0 0 3 3l9-9a5 5 0 0 0 6-6l-3 3-3-3z" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Xây dựng":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M4 26h24M7 26V12l9-6 9 6v14M12 26v-7h8v7M16 6V3" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Máy tính":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 7h22v14H5zM12 26h8M16 21v5" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Xe cộ":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 20l2-7h18l2 7v4H5zM9 24v2M23 24v2M9 18h2M21 18h2M8 13l2-4h12l2 4" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Buôn bán":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 12h22l-2 14H7zM11 12a5 5 0 0 1 10 0M5 12l2-6h18l2 6" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Y tế":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 27S5 20 5 12a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15zM12 15h8M16 11v8" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Giấy tờ":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M8 4h11l6 6v18H8zM19 4v6h6M12 16h9M12 20h9M12 24h6" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Nghề khác":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 4l2.5 8.5L27 16l-8.5 2.5L16 27l-2.5-8.5L5 16l8.5-3.5z" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`};$("chips").innerHTML=NGHE.map(n=>{const c=HOI.filter(m=>m.nghe===n).length;return `<div class="ic"><b>${IC[n]||"✨"}</b><span>${n}</span><small>${c?c+" người":"—"}</small></div>`}).join("");
+const IC={"Sửa chữa":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M20 5a5 5 0 0 0-6 6L5 20a2 2 0 0 0 3 3l9-9a5 5 0 0 0 6-6l-3 3-3-3z" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Xây dựng":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M4 26h24M7 26V12l9-6 9 6v14M12 26v-7h8v7M16 6V3" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Máy tính":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 7h22v14H5zM12 26h8M16 21v5" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Xe cộ":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 20l2-7h18l2 7v4H5zM9 24v2M23 24v2M9 18h2M21 18h2M8 13l2-4h12l2 4" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Buôn bán":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M5 12h22l-2 14H7zM11 12a5 5 0 0 1 10 0M5 12l2-6h18l2 6" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Y tế":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 27S5 20 5 12a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 8-11 15-11 15zM12 15h8M16 11v8" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Giấy tờ":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M8 4h11l6 6v18H8zM19 4v6h6M12 16h9M12 20h9M12 24h6" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,"Nghề khác":`<svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 4l2.5 8.5L27 16l-8.5 2.5L16 27l-2.5-8.5L5 16l8.5-3.5z" fill="none" stroke="url(#icg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`};if(!HOI.some(m=>m.nghe)){$("can-gi").style.display="none";document.querySelector('.mn a[href="#can-gi"]').style.display="none"}
+$("chips").innerHTML=NGHE.map(n=>{const c=HOI.filter(m=>m.nghe===n).length;return `<div class="ic"><b>${IC[n]||"✨"}</b><span>${n}</span><small>${c?c+" người":"—"}</small></div>`}).join("");
 
 
 // Sắp tới
@@ -667,7 +668,7 @@ function hpbd(){const n=new Date(),d=n.getDate(),mo=n.getMonth()+1,ds=HOI.filter
   ["","book","1993","Vào lớp 1","","6 tuổi"],
   ["","fork","2002","Học xong lớp 9","Ra trường THCS Nguyên Khê.","15 tuổi"],
   ["","lan","2014","Khánh thành chuông chùa","Chùa Nguyên Khê khánh thành chuông ngày 03/08/2014.","27 tuổi",ph(9,["dc-1"])],
-  ["","ppl","2015","Tất niên 2015","Ảnh cũ nhất hội còn giữ.","28 tuổi",ph(8,["tn-11"])],
+  ["","ppl","2015","Tất niên 2015","","28 tuổi",ph(8,["tn-11"])],
   ["","cup","2016","Tất niên 2016","","29 tuổi",ph(7,["tn-9","tn-10"])],
   ["","cup","2019","Tất niên 2019","Nhà hàng Tùng Dê 18.","32 tuổi",ph(6,["tn-13","tn-12"])],
   ["","lan","2022","Lễ giỗ Thánh","Năm 2022 đình không mở hội, nhưng làng vẫn làm lễ giỗ Thánh. Sáng mùng 7 Tết (07/02), hội góp mâm lễ ra đình thắp hương.","35 tuổi",ph(5,["lang-1"])],
@@ -685,11 +686,11 @@ function hpbd(){const n=new Date(),d=n.getDate(),mo=n.getMonth()+1,ds=HOI.filter
  const ring=HOI.map((m,k)=>{const a=k/HOI.length*Math.PI*2-Math.PI/2,x=50+45*Math.cos(a),y=50+45*Math.sin(a);
    return m.anh?`<img src="${m.anh}" alt="" style="left:${x}%;top:${y}%;${m.tuongNho?"filter:grayscale(1);border-color:#8c7a5a":""}">`:`<i class="${m.tuongNho?"g":""}" style="left:${x}%;top:${y}%">${m.tuongNho?"✦":ini(m.ten)}</i>`}).join("");
  const lived=Math.floor((new Date()-new Date("1987-01-01T00:00:00+07:00"))/864e5),tet=daysTo("2027-02-06");
- const RD=[["03","01","Ăn đồng niên","18h · Nhà hàng Đức Thuận",DN],["06","02","Tết Đinh Mùi","Năm tròn 40 tuổi","2027-02-06"],["09","03","Giỗ đầu bạn Giang","Mùng 2 tháng 2 âm lịch","2027-03-09","dk"],["?","2027","Lễ mừng Tứ Tuần","Hội đang bàn · sẽ cập nhật","","tbd"],["31","12","Mở thư gửi tuổi 50","Mở thư các bạn viết hôm nay","2036-12-31"]];
+ const RD=[["03","01","Ăn đồng niên","18h · Nhà hàng Đức Thuận",DN],["06","02","Tết Đinh Mùi","Năm tròn 40 tuổi","2027-02-06"],["09","03","Giỗ đầu bạn Giang","Mùng 2 tháng 2 âm lịch","2027-03-09","dk"],["?","2027","Lễ mừng Tứ Tuần","Hội đang bàn · sẽ cập nhật","","tbd"],["31","12/2036","Mở thư gửi tuổi 50","Mở thư các bạn viết hôm nay","2036-12-31"]];
  let first=true;
  const rd=RD.map(([d1,d2,t,s2,dt,cl])=>{const n=dt?daysTo(dt):null;let st=cl||"",tag;
    if(n!==null&&n<0){st+=" done";tag="Đã qua"}else if(n!==null){tag=n===0?"Hôm nay":`còn ${n.toLocaleString("vi")} ngày`;if(first){st+=" nx";first=false}}else tag="Chờ chốt";
-   return `<div class="s ${st}"><div class="d">${d1}<small>${d2==="2027"?"2027":"TH "+d2}</small></div><div><b>${t}</b><span>${s2}</span></div><em>${tag}</em></div>`}).join("");
+   return `<div class="s ${st}"><div class="d">${d1}<small>${d2.length>2?d2:"TH "+d2}</small></div><div><b>${t}</b><span>${s2}</span></div><em>${tag}</em></div>`}).join("");
  $("tt").innerHTML=`<div class="tt ms"><div class="k">Đinh Mùi · 2027</div>
   <div class="tt-ring"><div class="tt-orbit">${ring}</div><div class="tt-c"><div><div class="tt-40">40</div><small>Tứ Tuần</small></div></div></div>
   <h3>Năm 2027<br><em>tròn 40 tuổi</em></h3>
